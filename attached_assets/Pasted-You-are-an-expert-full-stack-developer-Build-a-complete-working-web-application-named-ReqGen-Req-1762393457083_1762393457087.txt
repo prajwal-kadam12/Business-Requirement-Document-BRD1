@@ -1,0 +1,98 @@
+You are an expert full-stack developer. Build a complete working web application named **ReqGen (Requirement Generation Tool)** according to the following detailed specification.
+
+---
+
+### 🧩 PROJECT OVERVIEW
+ReqGen is a web-based tool that helps business users take rough notes, refine them using AI, and generate professional Business Requirement Documents (BRD) or Purchase Orders (PO) in Word or PDF formats. The app should also allow sending these documents directly by email.
+
+---
+
+### ⚙️ TECH STACK
+- Frontend: React + Tailwind CSS
+- Backend: Node.js + Express.js
+- Database: MongoDB (store logo, company info, and Hugging Face API key)
+- AI API: Hugging Face (text generation/summarization)
+- Document Libraries: `docx` for .docx and `pdfkit` for .pdf
+- Email Library: `nodemailer`
+- File Upload Handling: `multer`
+
+---
+
+### 🖥️ FRONTEND REQUIREMENTS
+Build the following pages/components:
+1. **Dashboard Page**
+   - Simple home screen showing project title “ReqGen Document Generator”
+   - Buttons to go to: “Notes Editor”, “Settings”, and “Generated Files”
+
+2. **Notes Editor Page**
+   - Text editor using `React Quill` or simple `<textarea>`
+   - Buttons:
+     - “Refine with AI” → Calls backend `/api/refine` with user’s text
+     - “Generate Document” → Opens a dialog to select BRD or PO
+   - Once “Generate” is clicked, show document **Preview** with header, footer, and logo.
+
+3. **Preview Modal**
+   - Shows formatted document preview before creation
+   - Buttons: “Confirm & Create” or “Go Back”
+
+4. **Settings Page**
+   - Upload company logo (`.png` or `.jpg`)
+   - Enter company name, address, contact info
+   - Enter Hugging Face API key
+   - Save to backend (`/api/settings`)
+
+5. **Download & Email Options**
+   - After confirming document creation:
+     - Buttons to Download `.docx` and `.pdf`
+     - Button to “Send Email”
+   - Email modal includes: To, Subject, Body fields
+
+---
+
+### ⚙️ BACKEND REQUIREMENTS
+Create the following REST APIs:
+
+1. `POST /api/refine`
+   - Input: raw text, Hugging Face API key
+   - Use Hugging Face API (e.g. `facebook/bart-large-cnn`) to refine text
+   - Output: improved structured text
+
+2. `POST /api/generate`
+   - Input: refined text, document type (BRD or PO), company info
+   - Use templates to generate document
+   - Return downloadable .docx and .pdf files
+
+3. `POST /api/send-email`
+   - Input: email details (To, Subject, Body) + attachment path
+   - Use Nodemailer to send email with generated document attached
+
+4. `GET /api/settings`
+   - Fetch saved company details, logo path, and Hugging Face key
+
+5. `POST /api/settings`
+   - Save or update company details and logo file (use multer for upload)
+   - Encrypt API key before storing in MongoDB
+
+---
+
+### 📄 FUNCTIONAL FLOW
+1. User goes to Settings and adds company logo, address, and API key.
+2. User opens Notes Editor and types rough client notes.
+3. Clicks “Refine with AI” → gets structured, formatted version.
+4. Clicks “Generate Document” → selects BRD or PO → Preview appears.
+5. Clicks “Confirm & Create” → app generates PDF/Word version.
+6. User can download or email document directly to client.
+
+---
+
+### 🧾 NON-FUNCTIONAL REQUIREMENTS
+- Simple, clean, professional UI (use Tailwind)
+- AI refinement time < 15s
+- Document generation < 5s
+- API calls use HTTPS
+- API key encrypted in DB
+- PDF/Word compatible with standard office tools
+
+---
+
+### 📁 PROJECT STRUCTURE
